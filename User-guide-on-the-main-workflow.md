@@ -173,3 +173,19 @@ Use the script `scripts_jobs/MainScripts/make_submit_script_HighMassLFVMuTau_fak
 ## When the jobs are done
 
 Same as as for ["data+background"](https://github.com/dbeghin/HighMassLFV/wiki/User-guide-on-the-main-workflow#when-the-jobs-are-done).
+
+
+
+# Run "signal" jobs
+
+The procedure is very similar to [running "data+background" jobs](https://github.com/dbeghin/HighMassLFV/wiki/User-guide-on-the-main-workflow#run-databackground-jobs).
+
+Make sure the `HighMassLFVMuTau/SignalRegion_CR101/` folder exists and doesn't contain signal outputs. The folder won't be empty since it will already have data and background outputs.
+
+Use the script `scripts_jobs/MainScripts/make_submit_script_HighMassLFVMuTau_puresignal.py`.
+
+Careful, for signal jobs the datasets file is different: `datasets_signal.py` (or `datasets2017_signal.py` or `datasets2018_signal.py` depending on the year). Open it and check all the signals you want to run over are uncommented.
+
+## When the jobs are done
+
+Same as as for ["data+background"](https://github.com/dbeghin/HighMassLFV/wiki/User-guide-on-the-main-workflow#when-the-jobs-are-done). Make sure you only keep signals uncommented in `datasets201X.py`

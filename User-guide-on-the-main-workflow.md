@@ -162,7 +162,7 @@ If you want to draw the fake rates:
 
 # Run "fake tau" jobs
 
-The procedure is very similar to running "data+background" jobs.
+The procedure is very similar to [running "data+background" jobs](https://github.com/dbeghin/HighMassLFV/wiki/User-guide-on-the-main-workflow#run-databackground-jobs).
 
 Differences:
 
@@ -172,4 +172,4 @@ Use the script `scripts_jobs/MainScripts/make_submit_script_HighMassLFVMuTau_fak
 
 ## When the jobs are done
 
-Same as as for ["data+background"]().
+Same as as for ["data+background"](https://github.com/dbeghin/HighMassLFV/wiki/User-guide-on-the-main-workflow#when-the-jobs-are-done).

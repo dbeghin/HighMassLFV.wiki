@@ -180,7 +180,7 @@ Same as as for ["data+background"](https://github.com/dbeghin/HighMassLFV/wiki/U
 
 The procedure is very similar to [running "data+background" jobs](https://github.com/dbeghin/HighMassLFV/wiki/User-guide-on-the-main-workflow#run-databackground-jobs).
 
-Make sure the `HighMassLFVMuTau/SignalRegion_CR101/` folder exists and doesn't contain signal outputs. The folder won't be empty since it will already have data and background outputs.
+Make sure the `HighMassLFVMuTau/SignalRegion_CR100/` folder exists and doesn't contain signal outputs. The folder won't be empty since it will already have data and background outputs.
 
 Use the script `scripts_jobs/MainScripts/make_submit_script_HighMassLFVMuTau_puresignal.py`.
 
@@ -189,3 +189,53 @@ Careful, for signal jobs the datasets file is different: `datasets_signal.py` (o
 ## When the jobs are done
 
 Same as as for ["data+background"](https://github.com/dbeghin/HighMassLFV/wiki/User-guide-on-the-main-workflow#when-the-jobs-are-done). Make sure you only keep signals uncommented in `datasets201X.py`
+
+
+# Merge job outputs
+
+Make sure that `merge_histos_into_single_file_highmassmutau.cc` and `FakeTaus_combined_estimation.cc` have the **same** variable list, and also that they have the full variable list you want to study. The variables must correspond to histos you produced, e.g.
+
+`vector<TString> vars;`
+
+`vars.push_back("tau_pt");`
+
+`vars.push_back("ev_Mvis");`
+
+`vars.push_back("ev_Mtot");`
+
+`vars.push_back("tau_eta");`
+
+`vars.push_back("tau_phi");`
+
+Then, after compiling, run in sequence:
+
+`./merge_histos_into_single_file_highmassmutau.exe CR101` (normalizes histos from the CR101 control region and merges them into a single file)
+
+`./FakeTaus_combined_estimation.exe signal` (extracts the jet->fake distributions for the signal region, the MtLow regions and the TT regions)
+
+`./merge_histos_into_single_file_highmassmutau.exe CR100` (produces final data and background histograms, saved in `Figures/histos_highmassmutau_CR100.root`)
+
+
+## Draw control variables
+
+You can run `./adjust_binning.exe` to rebin the histograms in a way that looks nicer for plotting, they are all saved in `Figures/histos_highmassmutau.root`. And then
+
+`cd Figures`
+
+`python Draw_highmass_withfaketaus.py`
+
+to get the data+background plots. You also need to check the variable lists manually in `adjust_binning.cc` and `Draw_highmass_withfaketaus.py`. I recommend downloading the python script and the ROOT file and draw the plots directly in your computer since doing it in the cluster is incredibly slow.
+
+
+## Signal histos
+
+To normalize the signal histos, run `./merge_histos_into_single_file_signal.exe`. This will produce a file called `Figures/histos_signal.root`. For now the code is set up to produce only collinear mass histograms, which is fine.
+
+
+## Preparing files for Sebastian (limit setting) and Xuyang (mass plots)
+
+The `prepare_histos_for_fit.cc` code produces ROOT files with collinear mass distributions (data, backgrounds and signals, for all systematics + nominal).
+
+Run `./prepare_histos_for_fit.exe 10pc` to get the ROOT file with variable binning, where the bin width is ~10% of the mass. This produces a file called `mutauHistos_forLimitSetting_201X.root`, used for the Z', RPV and QBH limit setting as well as the mass plots shown in the paper.
+
+Run `./prepare_histos_for_fit.exe 10GeV` for the fixed bin width of 10 GeV. This produces a file called `mutauHistos_forLimitSetting_201X_MI.root`, used for the model-independent limit.

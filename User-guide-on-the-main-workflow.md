@@ -190,6 +190,14 @@ Careful, for signal jobs the datasets file is different: `datasets_signal.py` (o
 
 Same as as for ["data+background"](https://github.com/dbeghin/HighMassLFV/wiki/User-guide-on-the-main-workflow#when-the-jobs-are-done). Make sure you only keep signals uncommented in `datasets201X.py`
 
+## Ranking ZPrime PDFs
+
+The PDF uncertainty on ZPrime signal samples is determined by using the median PDF replica and the +/- 1 sigma variations. This information is stored in the file `median_file.cc`. The values only depend on the samples themselves, so there is no reason to change them, unless you were to change the ZPrime samples used. However if you change the samples there'll be other problems...
+
+In any case, to reproduce `median_file.cc` first submit jobs for `HighMassLFVMuTau_rankPDF.cc`. Compile the code, then go to `script_jobs/MainScripts` and run `python make_submit_script_HighMassLFVMuTau_ranksignalPDF.py`. As usual open the file first to cross-check the folder, CMSSW release location and proxy info. Also open `datasets_signal.py` to check that only ZPrime samples are uncommented (and that all of them are present.
+
+Note: you only need to do this in one year, 2016, since the mutau ZPrime samples are the same for all years (in fact the samples are from 2017, but the code to rank the PDFs is in the 2016 area).
+
 
 # Merge job outputs
 

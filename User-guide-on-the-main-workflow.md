@@ -198,7 +198,7 @@ In any case, to reproduce `median_file.cc` first submit jobs for `HighMassLFVMuT
 
 When the rankPDF jobs are done, do the usual thing to merge the outputs:
 * the job outputs go in the folder `HighMassLFVMuTau/RankPDF/`
-* the name of the merge code is `merge_histos_into_single_file_rankPDF.cc`. This will create a new `median_file.cc` so maybe make a backup of the old one.
+* the name of the merge code is `merge_histos_into_single_file_rankPDF.cc` (see the [merge section](https://github.com/dbeghin/HighMassLFV/wiki/User-guide-on-the-main-workflow#merge-job-outputs)). This will create a new `median_file.cc` so maybe make a backup of the old one.
 
 Note: you only need to do this in one year, 2016, since the mutau ZPrime samples are the same for all years (in fact the samples are from 2017, but the code to rank the PDFs is in the 2016 area).
 

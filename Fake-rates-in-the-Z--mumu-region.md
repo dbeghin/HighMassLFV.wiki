@@ -19,5 +19,5 @@ To get the fake rates, you'll need to run the `GetFakeRate_factorised_MtLow.cc` 
 
 ## Comparison plot
 
-Once you've run `GetFakeRate_factorised_flavorDY.cc` once and `GetFakeRate_factorised_MtLow.cc` twice, you can do the comparison plot by going to the `Figures` dir and running [this plotter](https://github.com/dbeghin/HighMassLFV/blob/master/Figures/Draw_pretty_fakerate_comparison2.py).
+Once you've run `GetFakeRate_factorised_flavorDY.cc` once and `GetFakeRate_factorised_MtLow.cc` twice, you can do the comparison plots by going to the `Figures` dir and running [this plotter](https://github.com/dbeghin/HighMassLFV/blob/master/Figures/Draw_pretty_fakerate_comparison2.py). This will give comparison plots as function of pt. The plots can be binned in just endcap/barrel or endcap/barrel and also tau decay mode.
 
